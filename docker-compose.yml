@@ -1,0 +1,15 @@
+
+services:
+  smarthire:
+    build: .
+    container_name: smarthire-container
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    restart: unless-stopped
+    volumes:
+      - smarthire-resumes:/app/resumes
+
+volumes:
+  smarthire-resumes:
